@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-size: 18px;
+            background-color: azure;
+           
+        }
+        .container {
+             height: 100vh;
+            width: 100%; 
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            display: flex;
+            flex-direction: column;
+        }
+        ul {
+            display: flex;
+            flex-direction: row;
+            justify-content: end;
+            align-items: center;
+            gap: 20px;
+            padding: 10px;
+            margin: 10px;
+        }
+        li {
+            list-style: none;
+        }
+        a{
+           color: darkblue;
+        }
+        
+        .openModal {
+            border-radius: 10%;
+            background-color: chocolate;
+            color: antiquewhite;
+            height: 20px;
+            width: 110px;
+            position: absolute;
+            top: 100px;
+            right: 50px;
+
+        }
+        .modal {
+            display: none;
+            justify-content: center;
+           align-items: center;
+           height: 100%;
+           width: 100%;
+           background-color: rgba(0, 0, 0, 0.6);
+                }
+                .modal-content {
+                    border: 1px solid black;
+                    height: 300px;
+                    width: 300px;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+                    color: black;
+                    background-color: antiquewhite;
+                    border-radius: 10%;
+                }
+                .closeModal {
+                    border: 1px solid black;
+                    background-color: brown;
+                    color: aliceblue;
+                    height: 20px;
+                    width: 20px;
+                    justify-content: center;
+                    align-items: center;
+                    display: flex;
+                    position: relative;
+                    top: -90px ; 
+                    right: -120px ; 
+                }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="#">Accueil</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">A propos</a></li>
+                </ul>
+            </nav>
+        </header>
+        <button id="openModal" class="openModal">Ouvrir le modal</button>
+        <div id="modal" class="modal">
+            <div id="modal-content" class="modal-content">
+                <span id="closeModal" class="closeModal">&times;</span>
+                <h2>Titre de la modal</h2>
+                <p>Bonjour, ceci est une fenêtre modal.</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        const openModal = document.getElementById('openModal') ; 
+        const modal = document.getElementById('modal')  ; 
+        const closeModal = document.getElementById('closeModal') ;
+
+        openModal.addEventListener(('click')  , () => {
+            modal.style.display ="flex" ; 
+        });
+        closeModal.addEventListener('click' , () =>{
+            modal.style.display = "none" ; 
+        }) ; 
+
+        window.addEventListener('keydown'  ,(event) =>{
+            if(event.key === "Escape") {
+                modal.style.display = "none" ;
+            }
+        });
+        window.addEventListener('click' , (event)=>{
+            if(event.target === modal) {
+                
+            }
+        })
+
+    </script>
+</body>
+</html>
